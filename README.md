@@ -153,4 +153,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development and publishing steps.
 
 ## License
 
-[MIT](LICENSE)
+[Apache 2.0](LICENSE)

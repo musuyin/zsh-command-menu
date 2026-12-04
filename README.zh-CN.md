@@ -133,4 +133,4 @@ python3 -m unittest discover -s tests -v
 ZCM_TEST_PTY=1 python3 -m unittest discover -s tests -v
 ```
 
-开发和发布步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [MIT](LICENSE)。
+开发和发布步骤见 [CONTRIBUTING.md](CONTRIBUTING.md)。许可证为 [Apache 2.0](LICENSE)。
