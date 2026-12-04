@@ -1,0 +1,35 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies on Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zsh fzf
+      - name: Install dependencies on macOS
+        if: runner.os == 'macOS'
+        run: brew install zsh fzf
+      - name: Check Zsh syntax
+        run: |
+          zsh -n zsh-command-menu.plugin.zsh
+          zsh -n lib/command-menu.zsh
+      - name: Run tests
+        env:
+          ZCM_TEST_PTY: '1'
+        run: python3 -m unittest discover -s tests -v

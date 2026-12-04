@@ -1,0 +1,6 @@
+# Label<TAB>command. Replace uppercase example values before you run a command.
+Git status	git status --short
+Recent Git commits	git log --oneline --decorate -20
+Switch Git branch	git switch BRANCH_NAME
+Python HTTP server	python3 -m http.server PORT
+Find text in files	rg 'SEARCH_TEXT' DIRECTORY
